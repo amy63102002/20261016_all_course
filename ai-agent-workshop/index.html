@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <script>document.documentElement.classList.add("js");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兩天 AI 實戰與 Vibe Coding｜親手做出自己的 AI 工作助理</title>
+  <meta name="description" content="給個人品牌經營者、創作者與專業工作者的兩天 12 小時實作課。不用會寫程式，親手做出自己的 AI 技能、品牌網站、MCP 工具和自主專案。講師阿茲，資深軟體工程師。">
+  <!-- 上線前移除：價格與日期未定，草稿期間不讓搜尋引擎收錄 -->
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="兩天 AI 實戰與 Vibe Coding｜做出自己的 AI 工作助理">
+  <meta property="og:description" content="不用會寫程式。四個階段都親手做，每段都有帶得走的成果。">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #141414; --paper: #FFFDF7; --yellow: #FFD43B; --pink: #F7AFC6; --blue: #93CBEA;
+      --green: #5BB592; --mint: #CFEBDD; --orange: #FF6B3D; --peach: #FFB79E; --cream: #FFF4D6;
+      --line-green: #06C755; --line: 3px solid var(--ink);
+      --display: "Lilita One", "Noto Sans TC", sans-serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      font-family: var(--sans); color: var(--ink); line-height: 1.75; font-size: 16px;
+      background:
+        radial-gradient(ellipse 30% 8% at 20% 6%, rgba(255,255,255,.9), transparent 70%),
+        radial-gradient(ellipse 25% 6% at 75% 12%, rgba(255,255,255,.8), transparent 70%),
+        radial-gradient(ellipse 35% 7% at 55% 3%, rgba(255,255,255,.7), transparent 70%),
+        linear-gradient(180deg, #3E8FD6 0, #7DB9E8 600px, #BFE0F5 1100px, #BFE0F5 100%);
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--yellow); padding: 8px 14px; border: var(--line); z-index: 100; }
+    .skip-link:focus { left: 8px; top: 8px; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    .panel { background: var(--paper); border: var(--line); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); }
+    .dots { background-image: radial-gradient(#D9D4C7 1.4px, transparent 1.4px); background-size: 22px 22px; background-color: var(--paper); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border: 2.5px solid var(--ink); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: .85rem; background: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 900; border-radius: 999px; padding: 10px 20px; border: 2.5px solid var(--ink); font-size: .92rem; cursor: pointer; transition: transform .15s, box-shadow .15s; font-family: var(--sans); }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--orange); }
+    .btn.light { background: #fff; color: var(--ink); }
+    .btn.line { background: var(--line-green); color: #fff; }
+    .kicker { font-family: var(--display); letter-spacing: .14em; font-size: .85rem; text-transform: uppercase; }
+    .big-title { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; letter-spacing: .01em; }
+    .hl { background: linear-gradient(transparent 55%, var(--yellow) 55%); font-weight: 900; }
+    .soon { display: inline-block; font-size: .8em; font-weight: 700; border: 1.5px dashed var(--ink); border-radius: 6px; padding: 0 6px; background: #fff; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 40; padding: 12px 0; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper); border: var(--line); border-radius: 999px; padding: 8px 10px 8px 20px; box-shadow: 4px 4px 0 var(--ink); flex-wrap: wrap; }
+    .brand { font-weight: 900; }
+    .brand b { background: var(--yellow); border: 2px solid var(--ink); border-radius: 8px; padding: 0 6px; margin-right: 4px; }
+    header nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    header nav a { text-decoration: none; font-weight: 700; font-size: .88rem; padding: 6px 12px; border-radius: 999px; }
+    header nav a:hover { background: var(--yellow); }
+    header nav a.nav-cta { background: var(--line-green); color: #fff; border: 2px solid var(--ink); }
+
+    /* Hero */
+    .hero { margin-top: 28px; padding: 52px 40px; text-align: center; }
+    .hero .pill { background: var(--yellow); margin-bottom: 18px; }
+    .hero h1 { font-weight: 900; font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.25; }
+    .hero h1 .en { display: block; font-family: var(--display); font-weight: 400; font-size: .5em; letter-spacing: .04em; margin-bottom: 8px; color: var(--orange); }
+    .hero p.lead { max-width: 700px; margin: 18px auto 26px; font-size: 1.05rem; }
+    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero-note { margin-top: 14px; font-size: .88rem; font-weight: 700; }
+    .takeaways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; text-align: left; }
+    .take { border: var(--line); border-radius: 18px; padding: 12px 16px; box-shadow: 4px 4px 0 var(--ink); }
+    .take strong { display: block; font-weight: 900; }
+    .take span { font-size: .84rem; }
+    .take:nth-child(1) { background: var(--pink); } .take:nth-child(2) { background: var(--blue); } .take:nth-child(3) { background: var(--yellow); } .take:nth-child(4) { background: var(--mint); }
+
+    section.block { padding-top: 80px; }
+    .sec-head { text-align: center; margin-bottom: 30px; }
+    .sec-head p { max-width: 680px; margin: 10px auto 0; font-weight: 500; }
+    .sec-head .sub { font-weight: 900; font-size: 1.15rem; margin-top: 8px; }
+
+    /* Diagnosis map (wires) */
+    .diag { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+    .map { position: relative; padding: 26px 26px 30px 96px; }
+    .map-banner { background: var(--yellow); border: var(--line); border-radius: 999px; text-align: center; font-weight: 900; padding: 8px 18px; margin-bottom: 20px; font-size: .95rem; }
+    .row-label { position: absolute; left: -76px; top: 0; width: 56px; text-align: center; font-weight: 900; font-size: .82rem; }
+    .row-label i { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 4px; border: var(--line); border-radius: 50%; background: #fff; font-style: normal; font-size: 1.25rem; }
+    .row { position: relative; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; position: relative; z-index: 2; }
+    .chip { font-family: var(--sans); font-size: .9rem; font-weight: 700; color: #6F6F6F; background: #fff; border: 2.5px solid #C9C9C9; border-radius: 999px; padding: 7px 16px; cursor: pointer; transition: all .15s; text-align: left; }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 0 0 4px var(--orange); }
+    .divider { border-top: 2.5px dashed #E2D9C2; margin: 24px 0; }
+    .parts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; z-index: 2; }
+    .part { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; font-size: .9rem; border: 2.5px solid #CFCFCF; color: #8A8A8A; background: #F4F6F8; border-radius: 999px; padding: 7px 16px 7px 8px; text-decoration: none; transition: all .2s; }
+    .part .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #C9C9C9; color: #fff; font-family: var(--display); font-size: .9rem; }
+    .part small { font-weight: 500; font-size: .76rem; }
+    .map.has-pick .part:not(.lit) { opacity: .5; }
+    .part.lit { color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--pink); }
+    .part.lit .n { background: var(--ink); }
+    .goal { margin-top: 26px; text-align: center; position: relative; z-index: 2; }
+    .goal span { display: inline-block; background: var(--ink); color: #fff; font-weight: 900; border-radius: 999px; padding: 10px 24px; }
+    .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+    .wires path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw .7s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .side { padding: 24px; position: sticky; top: 92px; }
+    .side h3 { font-size: 1.4rem; font-weight: 900; line-height: 1.4; margin: 4px 0 10px; }
+    .side .tag { background: var(--pink); margin-bottom: 12px; }
+    .todo { margin: 16px 0; border: 2.5px dashed var(--ink); border-radius: 18px; padding: 14px 16px; background: var(--cream); }
+    .todo .pill { background: var(--yellow); font-size: .78rem; padding: 2px 10px; margin-bottom: 6px; }
+    .side-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .starter-note { margin-top: 18px; border: 2.5px solid var(--ink); border-radius: 18px; background: #fff; padding: 12px 16px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+    .starter-note b { background: var(--yellow); border-radius: 6px; padding: 0 6px; }
+
+    /* Four segments */
+    .compare { display: grid; gap: 14px; }
+    .compare-head { display: grid; grid-template-columns: 240px 1fr 1fr; padding: 0 3px; font-weight: 900; font-size: .85rem; }
+    .compare-head span { padding: 0 16px; }
+    .crow { display: grid; grid-template-columns: 240px 1fr 1fr; background: #fff; border: var(--line); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; scroll-margin-top: 90px; }
+    .crow > div { padding: 14px 16px; font-size: .9rem; }
+    .crow > div + div { border-left: 2.5px dashed #D9D2C0; }
+    .crow .who { border-right: var(--line); border-left: 0 !important; }
+    .crow .who .code { font-family: var(--display); font-size: 1.6rem; line-height: 1; }
+    .crow .who b { display: block; font-weight: 900; line-height: 1.4; margin-top: 4px; }
+    .crow .who small { display: block; font-weight: 700; font-size: .8rem; margin-top: 4px; }
+    .crow .h { display: none; font-weight: 900; font-size: .78rem; letter-spacing: .05em; margin-bottom: 4px; }
+    .crow ul { list-style: none; display: grid; gap: 4px; }
+    .crow li { padding-left: 18px; position: relative; }
+    .crow li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--pink); }
+    .crow.flash { animation: flash 1.2s ease; }
+    @keyframes flash { 0%, 100% { box-shadow: 6px 6px 0 var(--ink); } 40% { box-shadow: 6px 6px 0 var(--orange), 0 0 0 6px var(--orange); } }
+    .r-1 .who { background: var(--pink); } .r-2 .who { background: var(--blue); } .r-3 .who { background: var(--yellow); } .r-4 .who { background: var(--mint); }
+    .tools { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tool { border: var(--line); border-radius: 18px; background: #fff; padding: 14px 16px; box-shadow: 4px 4px 0 var(--ink); }
+    .tool b { display: block; font-weight: 900; }
+    .tool span { font-size: .88rem; }
+
+    /* Schedule */
+    .sched-zone { margin-top: 80px; background: var(--green); border-top: var(--line); border-bottom: var(--line); padding: 64px 0 72px; }
+    .days { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .day { background: #fff; border: var(--line); border-radius: 24px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+    .day-head { padding: 16px 20px; border-bottom: var(--line); }
+    .day-head h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
+    .day-head .zh { font-weight: 900; }
+    .d1 .day-head { background: var(--yellow); } .d2 .day-head { background: var(--peach); }
+    .seg { padding: 14px 20px 16px; }
+    .seg + .seg { border-top: 2.5px dashed #D9D2C0; }
+    .seg h4 { font-weight: 900; font-size: 1rem; margin-bottom: 8px; }
+    .seg h4 .pill { font-size: .74rem; padding: 0 9px; margin-right: 6px; }
+    .seg ol { list-style: none; display: grid; gap: 6px; font-size: .88rem; }
+    .seg li { display: grid; grid-template-columns: 52px 1fr; gap: 8px; line-height: 1.55; }
+    .seg li span { font-family: var(--display); font-size: .95rem; color: var(--orange); }
+    .seg .out { margin-top: 10px; font-size: .86rem; font-weight: 700; background: var(--cream); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; }
+    .seg .out::before { content: "成果 › "; color: var(--orange); font-weight: 900; }
+
+    /* Honest box / support */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .box { background: #fff; border: var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: 5px 5px 0 var(--ink); }
+    .box h3 { display: inline-block; font-weight: 900; font-size: .92rem; border: 2px solid var(--ink); border-radius: 999px; padding: 0 12px; background: var(--yellow); margin-bottom: 12px; }
+    .box.no { background: var(--cream); border-style: dashed; box-shadow: none; }
+    .box.no h3 { background: var(--orange); color: #fff; }
+    .dotlist { list-style: none; display: grid; gap: 8px; }
+    .dotlist li { padding-left: 22px; position: relative; font-weight: 700; }
+    .dotlist li small { display: block; font-weight: 500; font-size: .86rem; }
+    .dotlist li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--pink); }
+    .box.no .dotlist li::before { content: "✕"; border: 0; background: none; width: auto; height: auto; top: 0; color: var(--orange); font-weight: 900; }
+    .cost { margin-top: 18px; padding: 14px 18px; background: var(--pink); border: var(--line); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); font-weight: 500; }
+    .cost b { font-weight: 900; }
+    .support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .support .box:nth-child(1) { background: var(--mint); } .support .box:nth-child(2) { background: var(--blue); }
+    .support .box h3 { background: #fff; }
+
+    /* Instructor */
+    .coach { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 28px; align-items: center; }
+    .avatar { aspect-ratio: 1; border: var(--line); border-radius: 50%; background: var(--yellow); overflow: hidden; box-shadow: 6px 6px 0 var(--ink); }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .coach h3 { font-weight: 900; font-size: 1.8rem; line-height: 1.3; }
+    .coach h3 .en-name { font-family: var(--display); font-weight: 400; margin-left: 6px; }
+    .coach .role { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .coach .role .pill:nth-child(1) { background: var(--pink); } .coach .role .pill:nth-child(2) { background: var(--blue); }
+    .coach p + p { margin-top: 10px; }
+
+    /* Signup */
+    .signup { padding: 30px; }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; counter-reset: s; }
+    .f { border: var(--line); border-radius: 18px; padding: 14px 16px; background: #fff; }
+    .f::before { counter-increment: s; content: "0" counter(s); font-family: var(--display); font-size: 1.4rem; color: var(--orange); display: block; line-height: 1.1; }
+    .f b { display: block; font-weight: 900; }
+    .f span { font-size: .86rem; }
+    .facts { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: var(--line); border-radius: 18px; overflow: hidden; font-size: .95rem; margin-bottom: 20px; }
+    .facts th, .facts td { padding: 10px 14px; border-bottom: 2px dashed #D9D2C0; text-align: left; vertical-align: top; }
+    .facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+    .facts th { width: 8em; font-weight: 900; background: var(--cream); }
+
+    /* FAQ */
+    .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq details { background: #fff; border: var(--line); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); }
+    .faq summary { cursor: pointer; padding: 14px 18px; font-weight: 900; list-style: none; display: flex; gap: 10px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before { content: "Q"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); font-family: var(--display); }
+    .faq details p { padding: 0 18px 16px 56px; }
+
+    footer { margin-top: 80px; background: var(--ink); color: #fff; padding: 36px 0; text-align: center; font-size: .9rem; }
+    footer .small { opacity: .7; font-size: .82rem; margin-top: 8px; }
+
+    .sticky-cta { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; gap: 8px; background: var(--paper); border: var(--line); border-radius: 999px; padding: 6px; box-shadow: 4px 4px 0 var(--ink); transform: translateY(150%); transition: transform .25s; }
+    .sticky-cta.show { transform: none; }
+    .sticky-cta .btn { flex: 1; padding: 10px 12px; }
+
+    @media (max-width: 980px) {
+      .diag { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .takeaways { grid-template-columns: 1fr 1fr; }
+      .compare-head { display: none; }
+      .crow .h { display: block; }
+      .crow { grid-template-columns: 1fr 1fr; }
+      .crow .who { grid-column: 1 / -1; border-right: 0; border-bottom: var(--line); }
+      .crow > div + div { border-left: 0; }
+      .crow > div:nth-child(3) { border-left: 2.5px dashed #D9D2C0; }
+      .days, .two { grid-template-columns: 1fr; }
+      .support, .tools { grid-template-columns: 1fr 1fr; }
+      .coach { grid-template-columns: 160px 1fr; }
+    }
+    @media (max-width: 640px) {
+      header { position: static; }
+      header nav a:not(.nav-cta) { display: none; }
+      .bar { border-radius: 22px; }
+      .hero { padding: 40px 18px; }
+      .map { padding: 18px 14px 22px; }
+      .row-label { position: static; display: flex; align-items: center; gap: 8px; width: auto; margin-bottom: 10px; }
+      .row-label i { margin: 0; width: 36px; height: 36px; font-size: 1rem; }
+      .takeaways, .crow, .flow, .support, .tools { grid-template-columns: 1fr; }
+      .crow > div:not(.who):not(:nth-child(2)) { border-top: 2.5px dashed #D9D2C0; border-left: 0; }
+      .coach { grid-template-columns: 1fr; }
+      .avatar { width: 160px; }
+      .chip, .part { font-size: .84rem; }
+      .faq details p { padding-left: 18px; }
+      .facts th { width: 6em; }
+      .sticky-cta { display: flex; }
+      footer { padding-bottom: 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wires path { animation: none; stroke-dashoffset: 0; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#diagnose" class="skip-link">跳至主要內容</a>
+
+  <header>
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand"><b>AI</b>兩天 AI 實戰 × 阿茲</div>
+        <nav aria-label="主要導覽">
+          <a href="#diagnose">對症找階段</a>
+          <a href="#takeaway">四個成果</a>
+          <a href="#schedule">12 小時課表</a>
+          <a href="#honest">課程範圍</a>
+          <a href="#coach">講師</a>
+          <a href="#faq">Q&amp;A</a>
+          <a class="nav-cta" href="https://lin.ee/7j3Hi2Z" target="_blank" rel="noopener">LINE 詢問</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap">
+      <section class="hero panel dots" aria-labelledby="hero-title">
+        <span class="pill">不用會寫程式・兩天 12 小時實作・給個人品牌、創作者與專業工作者</span>
+        <h1 id="hero-title"><span class="en">Build Your Own AI Agent</span>兩天，親手做出<br><span class="hl">自己的 AI 工作助理</span></h1>
+        <p class="lead">先讓 AI 懂你的專業，再做出自己的品牌網站，接著把 AI 接上你的工具，最後用它解決一個你自己的問題。四個階段都由你親手做，每一段都有帶得走的成果。</p>
+        <div class="hero-cta">
+          <a class="btn line" href="https://lin.ee/7j3Hi2Z" target="_blank" rel="noopener">加 LINE 詢問開課資訊 →</a>
+          <a class="btn light" href="#schedule">先看 12 小時課表</a>
+        </div>
+        <p class="hero-note">學費 <span class="soon">待公布</span>・開課日期 <span class="soon">待公布</span>・地點 <span class="soon">待公布</span></p>
+        <div class="takeaways" aria-label="兩天帶走的成果">
+          <div class="take"><strong>自己的 AI 技能</strong><span>照你的專業和語氣做事，換主題也能用</span></div>
+          <div class="take"><strong>品牌網站</strong><span>原始碼在你手上，兩個公開網址</span></div>
+          <div class="take"><strong>自己的 MCP</strong><span>用說的，就能管理網站文章</span></div>
+          <div class="take"><strong>自己的專案</strong><span>解決你工作上的一個真實問題</span></div>
+        </div>
+      </section>
+
+      <!-- 01 Diagnose -->
+      <section id="diagnose" class="block" aria-labelledby="diag-title">
+        <div class="sec-head">
+          <div class="kicker">01 · Diagnose</div>
+          <h2 id="diag-title" class="big-title">Find Your Spot</h2>
+          <div class="sub">點一個最像你現在的狀況，看看哪一段在解決它</div>
+        </div>
+        <div class="diag">
+          <div class="map panel dots" id="map-box">
+            <svg class="wires" id="wires" aria-hidden="true"></svg>
+            <div class="map-banner" id="banner" aria-live="polite">點一個狀況，往下連到的課程段落就會亮起來。再點一次就收起來。</div>
+            <div class="row">
+              <div class="row-label"><i aria-hidden="true">💭</i>狀況</div>
+              <div class="chips" id="chips" role="group" aria-label="選擇你目前的狀況"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-label"><i aria-hidden="true">🧩</i>段落</div>
+              <div class="parts" id="parts">
+                <a class="part" data-id="1" href="#seg-1"><span class="n">1</span>AI Skills <small>第一天</small></a>
+                <a class="part" data-id="2" href="#seg-2"><span class="n">2</span>品牌網站 <small>第一天</small></a>
+                <a class="part" data-id="3" href="#seg-3"><span class="n">3</span>Agent 工作助理 <small>第二天</small></a>
+                <a class="part" data-id="4" href="#seg-4"><span class="n">4</span>自主專案 <small>第二天</small></a>
+              </div>
+            </div>
+            <div class="goal"><span>目標：課後能自己用、自己改</span></div>
+          </div>
+          <aside class="side panel" id="side" aria-live="polite">
+            <div class="kicker">Symptom</div>
+            <h3>先點左邊一個狀況</h3>
+            <p>這裡會告訴你：這個狀況在哪一段處理、課堂上會做到什麼程度，以及今天就能先做的一件小事。</p>
+          </aside>
+        </div>
+        <div class="starter-note"><b>MCP 是什麼？</b> 可以想成 AI 的工具插座。接上之後，AI 就能照你給的權限，去查日曆、讀信，或管理你的網站。</div>
+      </section>
+
+      <!-- 02 Four stages -->
+      <section id="takeaway" class="block" aria-labelledby="take-title">
+        <div class="sec-head">
+          <div class="kicker">02 · Four Stages</div>
+          <h2 id="take-title" class="big-title">What You Build</h2>
+          <div class="sub">四個階段，每段 3 小時，每段一個成果</div>
+          <p>工具會一直換。你帶走的是定義問題、拆解任務、指揮 AI、檢查成果的能力。</p>
+        </div>
+        <div class="compare-head" aria-hidden="true"><span>階段</span><span>課堂上親手完成</span><span>帶走的能力</span></div>
+        <div class="compare">
+          <div class="crow r-1" id="seg-1">
+            <div class="who"><span class="code">1</span><b>AI Skills：讓 AI 懂你的專業</b><small>第一天・第一段・3 小時</small></div>
+            <div><div class="h">課堂上親手完成</div><ul><li>把專業知識和品牌語氣寫成 AI 照著做的規則</li><li>用同一套規則產出兩份不同主題的內容</li></ul></div>
+            <div><div class="h">帶走的能力</div><ul><li>先說清楚輸入、步驟、輸出，再叫 AI 動手</li><li>用標準檢查結果，不靠感覺</li></ul></div>
+          </div>
+          <div class="crow r-2" id="seg-2">
+            <div class="who"><span class="code">2</span><b>品牌網站：自己做，自己上線</b><small>第一天・第二段・3 小時</small></div>
+            <div><div class="h">課堂上親手完成</div><ul><li>做出自己的品牌網站，手機打得開</li><li>親手改內容、重新發布，看到更新生效</li></ul></div>
+            <div><div class="h">帶走的能力</div><ul><li>看懂網站放在哪裡、怎麼更新</li><li>原始碼在自己手上，之後可以再改</li></ul></div>
+          </div>
+          <div class="crow r-3" id="seg-3">
+            <div class="who"><span class="code">3</span><b>AI Agent 工作助理：接上工具，再做自己的</b><small>第二天・第三段・3 小時</small></div>
+            <div><div class="h">課堂上親手完成</div><ul><li>讓 AI 跨 Gmail 和日曆完成一個任務</li><li>修改並部署自己的 MCP，用自然語言管理網站文章</li></ul></div>
+            <div><div class="h">帶走的能力</div><ul><li>判斷一個工具能不能裝、該給多少權限</li><li>重要的動作由人核准，做錯可以還原</li></ul></div>
+          </div>
+          <div class="crow r-4" id="seg-4">
+            <div class="who"><span class="code">4</span><b>自主專案：解決你自己的問題</b><small>第二天・第四段・3 小時</small></div>
+            <div><div class="h">課堂上親手完成</div><ul><li>用自己的題目做出最小可用的版本</li><li>通過正常和異常情況的測試</li></ul></div>
+            <div><div class="h">帶走的能力</div><ul><li>從問題開始選工具，不是有什麼用什麼</li><li>知道什麼時候直接買比較划算</li></ul></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 03 Schedule -->
+    <section id="schedule" class="sched-zone" aria-labelledby="sched-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="kicker">03 · Schedule</div>
+          <h2 id="sched-title" class="big-title">12 Hours</h2>
+          <div class="sub">兩天完整課表，每段都含 10 分鐘休息</div>
+        </div>
+        <div class="days">
+          <div class="day d1">
+            <div class="day-head"><h3>Day 1</h3><div class="zh">讓 AI 懂你，讓別人找得到你</div></div>
+          <div class="seg">
+            <h4><span class="pill">第 1 段</span>AI Skills：讓 AI 懂你的專業</h4>
+            <ol><li><span>15 分</span>案例與觀念：先找痛點，先驗證，再自動化</li><li><span>25 分</span>拆解任務：輸入、步驟、輸出</li><li><span>30 分</span>整理專業資料、品牌語氣、品質標準</li><li><span>35 分</span>建立可以重複使用的技能或規則</li><li><span>10 分</span>休息</li><li><span>30 分</span>產出第一份貼文或圖卡</li><li><span>25 分</span>換一份資料重跑，修正規則</li><li><span>10 分</span>比較兩次結果，驗收</li></ol>
+            <div class="out">一套自己的 AI 技能，換主題也能重複用</div>
+          </div>
+          <div class="seg">
+            <h4><span class="pill">第 2 段</span>品牌網站：自己做，自己上線</h4>
+            <ol><li><span>15 分</span>網站怎麼運作：網域、主機、前端、部署</li><li><span>20 分</span>整理品牌、服務、聯絡資訊和版面</li><li><span>40 分</span>用 AI 生成網站，修改文字和樣式</li><li><span>10 分</span>休息</li><li><span>35 分</span>發布到 GitHub Pages</li><li><span>30 分</span>同一份網站部署到 Cloudflare Pages</li><li><span>20 分</span>檢查手機版和連結，改一次再發布</li><li><span>10 分</span>驗收兩個網址</li></ol>
+            <div class="out">品牌網站、完整原始碼、兩個公開網址</div>
+          </div>
+          </div>
+          <div class="day d2">
+            <div class="day-head"><h3>Day 2</h3><div class="zh">讓 AI 動手，解決你的問題</div></div>
+          <div class="seg">
+            <h4><span class="pill">第 3 段</span>AI Agent 工作助理：接上工具，再做自己的</h4>
+            <ol><li><span>15 分</span>分清楚 Agent、MCP、API、Skills、內建連接器</li><li><span>25 分</span>接上 Gmail 和 Google 日曆</li><li><span>20 分</span>找一個別人做好的 MCP，看懂來源和權限再安裝</li><li><span>25 分</span>跨工具任務：讀測試信、整理資訊、建立測試行程</li><li><span>10 分</span>休息</li><li><span>15 分</span>自己的 MCP 由哪些部分組成</li><li><span>20 分</span>用老師的範本，改成自己的欄位和規則</li><li><span>20 分</span>部署到自己的環境，接上 AI 和網站</li><li><span>20 分</span>用說的管理網站：查詢、寫草稿、核准發布、還原</li><li><span>10 分</span>獨立操作一次，驗收</li></ol>
+            <div class="out">自己的 MCP，加上可以用 AI 管理的網站</div>
+          </div>
+          <div class="seg">
+            <h4><span class="pill">第 4 段</span>自主專案：解決你自己的問題</h4>
+            <ol><li><span>15 分</span>選題：自己的需求，或老師準備的情境</li><li><span>20 分</span>寫下現況、痛點、成果和驗收條件</li><li><span>20 分</span>選工具，評估該買還是自己做</li><li><span>30 分</span>做出核心功能</li><li><span>10 分</span>休息</li><li><span>40 分</span>整合資料和工具</li><li><span>20 分</span>測試正常和異常情況，修正</li><li><span>15 分</span>和同學互相操作、驗收</li><li><span>10 分</span>課後怎麼維護和擴充</li></ol>
+            <div class="out">一個可以操作、經過驗收的小專案</div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- 04 Scope -->
+      <section id="honest" class="block" aria-labelledby="honest-title">
+        <div class="sec-head">
+          <div class="kicker">04 · Honest Scope</div>
+          <h2 id="honest-title" class="big-title">What To Expect</h2>
+          <div class="sub">報名前，先把範圍講清楚</div>
+        </div>
+        <div class="two">
+          <div class="box">
+            <h3>這兩天會這樣上</h3>
+            <ul class="dotlist">
+              <li>每一段都親手做<small>老師示範之後，由你在自己的電腦上完成</small></li>
+              <li>較難的程式和後端，老師先準備好範本<small>你負責修改欄位和規則、部署、操作、驗收</small></li>
+              <li>重要的動作由你核准<small>練習時，AI 只寫信件草稿不寄出，網站文章要你按核准才發布</small></li>
+              <li>全程用測試資料<small>不需要拿真實的客戶或訂單資料來上課</small></li>
+            </ul>
+          </div>
+          <div class="box no">
+            <h3>不在兩天範圍的</h3>
+            <ul class="dotlist">
+              <li>會員、金流、完整訂單系統</li>
+              <li>保證取代你現在所有的付費工具</li>
+              <li>完全不用人看的全自動系統</li>
+              <li>老師幫你把作品做完</li>
+            </ul>
+          </div>
+        </div>
+        <p class="cost"><b>另外要準備的費用：</b>課程需要付費的 AI 帳號，由你自行訂閱，不含在學費內。適合的方案 <span class="soon">待公布</span>，請先不要為了這堂課急著升級。</p>
+      </section>
+
+      <!-- 05 Who -->
+      <section class="block" aria-labelledby="who-title">
+        <div class="sec-head">
+          <div class="kicker">05 · For You?</div>
+          <h2 id="who-title" class="big-title">Is It For You</h2>
+        </div>
+        <div class="two">
+          <div class="box">
+            <h3>適合你，如果你是</h3>
+            <ul class="dotlist">
+              <li>個人品牌經營者或創作者<small>想讓 AI 照自己的語氣做內容，也想有自己的網站</small></li>
+              <li>教練、顧問、老師等專業工作者<small>想把專業整理成 AI 能重複執行的做法</small></li>
+              <li>已經在用 AI 聊天，想讓它真的動手做事<small>不用會寫程式，會用電腦和瀏覽器就可以</small></li>
+            </ul>
+          </div>
+          <div class="box no">
+            <h3>可能不適合，如果你</h3>
+            <ul class="dotlist">
+              <li>只想聽觀念，不打算動手</li>
+              <li>期待兩天做出完整的商業系統</li>
+              <li>沒有筆電，或不打算使用付費 AI 帳號</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 Coach -->
+      <section id="coach" class="block" aria-labelledby="coach-title">
+        <div class="sec-head">
+          <div class="kicker">06 · Coach</div>
+          <h2 id="coach-title" class="big-title">Your Coach</h2>
+        </div>
+        <div class="coach panel">
+          <div class="avatar"><img src="../instructor.jpg" alt="講師吳政穎（阿茲 Arzbar），坐在工作桌前" width="720" height="720"></div>
+          <div>
+            <h3>吳政穎<span class="en-name">Arzbar</span></h3>
+            <div class="role"><span class="pill">資深軟體工程師</span><span class="pill">AI 實作講師</span></div>
+            <p>2010 年開始接案。幫 CASIO 台灣串接官網與 CRM，前後做了 11 年；也做過 doTERRA 年會的票務系統，承載上萬人報名。2025 年開始帶課，學員多是沒有程式基礎的上班族。</p>
+            <p>這幾年做事的方式變了：先把需求講清楚，再讓 AI 一起做，最後自己驗收。兩天的課，就是把這套做法拆開來，讓你親手走一遍。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Signup -->
+      <section id="signup" class="block" aria-labelledby="signup-title">
+        <div class="sec-head">
+          <div class="kicker">07 · Join</div>
+          <h2 id="signup-title" class="big-title">How To Join</h2>
+          <div class="sub">先加 LINE，開課資訊確定後通知你</div>
+        </div>
+        <div class="signup panel">
+          <div class="flow">
+            <div class="f"><b>加 LINE 詢問</b><span>傳「我想了解兩天 AI 實戰課」，開課日期與費用確定後回覆你。</span></div>
+            <div class="f"><b>課前準備</b><span>照指南申請帳號、測試登入，把容易卡住的步驟先做完。</span></div>
+            <div class="f"><b>兩天實作</b><span>帶筆電到現場，從 AI 技能一路做到自己的專案。</span></div>
+          </div>
+          <table class="facts">
+            <tr><th scope="row">學費</th><td><span class="soon">待公布</span></td></tr>
+            <tr><th scope="row">上課時間</th><td>兩天共 12 小時；日期與時段 <span class="soon">待公布</span></td></tr>
+            <tr><th scope="row">地點</th><td>實體課 <span class="soon">待公布</span></td></tr>
+            <tr><th scope="row">名額</th><td><span class="soon">待公布</span></td></tr>
+            <tr><th scope="row">自備</th><td>筆電；付費 AI 帳號（方案 <span class="soon">待公布</span>）；Google、GitHub、Cloudflare 帳號</td></tr>
+            <tr><th scope="row">課後</th><td>LINE 提問、課程錄影；開放期間 <span class="soon">待公布</span></td></tr>
+          </table>
+          <a class="btn line" href="https://lin.ee/7j3Hi2Z" target="_blank" rel="noopener">加 LINE 詢問開課資訊 →</a>
+        </div>
+      </section>
+
+      <!-- 08 FAQ -->
+      <section id="faq" class="block" aria-labelledby="faq-title">
+        <div class="sec-head">
+          <div class="kicker">08 · Q&amp;A</div>
+          <h2 id="faq-title" class="big-title">Q&amp;A</h2>
+        </div>
+        <div class="faq">
+          <details><summary>完全不會寫程式，可以上嗎？</summary><p>可以。課程不教程式語法，教的是怎麼把需求講清楚、怎麼指揮 AI、怎麼檢查結果。第三段比較有挑戰，老師會先準備好範本，你從修改和部署開始做。</p></details>
+          <details><summary>現成的 AI 助理就能做很多事，為什麼還要學？</summary><p>現成助理夠用的時候，直接用就好。課堂會教你判斷：什麼時候用現成的、什麼時候接別人做好的工具、什麼時候才需要做自己的。工具的權限和核准方式，也由你自己決定。</p></details>
+          <details><summary>我還沒想到要做什麼題目怎麼辦？</summary><p>第四段分兩條路。有自己的需求，就做自己的題目；還沒想到，就選老師準備的情境。兩條路用同樣的標準驗收。</p></details>
+          <details><summary>接上 Gmail 和日曆，會不會不安全？</summary><p>課堂用測試信件和測試日曆練習，只寫草稿，不寄信。你也會學到怎麼看授權範圍、怎麼移除連接，再決定要不要用在自己的帳號。</p></details>
+          <details><summary>需要買哪一種 AI 方案？</summary><p>需要付費帳號，但適合的方案還在測試，確定後會公布。各家的功能和額度會變，請以官方公告為準。</p></details>
+          <details><summary>兩天後做出來的東西還能用嗎？</summary><p>作品放在你自己的帳號裡，課後可以繼續用和修改。平台的免費額度和規則可能會變，用量變大時也可能需要付費。</p></details>
+          <details><summary>課後有問題可以問嗎？</summary><p>可以在 LINE 提問，也會提供課程錄影複習。課程不包含長期社群或一對一代做。</p></details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>兩天 AI 實戰與 Vibe Coding</strong>　不用會寫程式・12 小時實作・講師阿茲</p>
+      <p class="small">虛線框內為尚未確定的資訊，正式內容以 LINE 通知為準。</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="sticky-cta">
+    <a class="btn light" href="#schedule">看課表</a>
+    <a class="btn line" href="https://lin.ee/7j3Hi2Z" target="_blank" rel="noopener">LINE 詢問</a>
+  </div>
+
+  <script>
+    (function () {
+      // 狀況 → 對應段落（to 為段落編號）
+      var SYMPTOMS = [
+        { t: "每次用 AI 都要重新解釋一遍", tag: "第 1 段", to: ["1"],
+          d: "第 1 段把你的專業、語氣和標準整理成規則，之後換主題也能重複使用。",
+          todo: "找出你最近三次對 AI 重複說過的話，記下來。" },
+        { t: "AI 寫的內容不像我", tag: "第 1 段", to: ["1"],
+          d: "第 1 段用你自己的貼文整理出語氣規則，再換主題重跑，看它是不是還像你。",
+          todo: "挑三篇你最滿意的貼文，圈出最像你的句子。" },
+        { t: "想要自己的網站，不想只靠社群平台", tag: "第 2、3 段", to: ["2", "3"],
+          d: "第 2 段做出品牌網站並上線，第 3 段再讓 AI 幫你管理網站文章。",
+          todo: "寫下別人看完你的網站後，應該記得的三件事。" },
+        { t: "信件、日曆、資料要一直切換", tag: "第 3、4 段", to: ["3", "4"],
+          d: "第 3 段讓 AI 接上 Gmail 和日曆，完成一個跨工具任務；第 4 段可以改成你自己的流程。",
+          todo: "記錄今天在哪兩個工具之間複製貼上最多次。" },
+        { t: "看到很多 AI 工具，不知道能不能裝", tag: "第 3 段", to: ["3"],
+          d: "第 3 段會教你看工具的來源、權限和維護狀況，再親手安裝一個。",
+          todo: "打開一個常用帳號的授權清單，看看哪些工具已經不用了。" },
+        { t: "有個工作上的麻煩，想自己解決", tag: "第 4 段", to: ["4"],
+          d: "第 4 段用你自己的題目，從定義問題走到測試驗收，也會判斷直接買會不會比較划算。",
+          todo: "用一句話寫下：現在怎麼做、哪裡最煩、做到什麼程度算解決。" }
+      ];
+
+      var mapEl = document.getElementById("map-box");
+      var chipsEl = document.getElementById("chips");
+      var wires = document.getElementById("wires");
+      var banner = document.getElementById("banner");
+      var side = document.getElementById("side");
+      var parts = Array.prototype.slice.call(document.querySelectorAll(".part"));
+      var DEFAULT_BANNER = banner.textContent;
+      var DEFAULT_SIDE = side.innerHTML;
+      var NAMES = { "1": "第 1 段 AI Skills", "2": "第 2 段 品牌網站", "3": "第 3 段 Agent 工作助理", "4": "第 4 段 自主專案" };
+      var current = -1;
+
+      SYMPTOMS.forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = s.t;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { pick(current === i ? -1 : i); });
+        chipsEl.appendChild(b);
+      });
+      var chips = chipsEl.querySelectorAll(".chip");
+
+      function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+      function pick(i) {
+        current = i;
+        Array.prototype.forEach.call(chips, function (c, j) {
+          c.classList.toggle("on", j === i);
+          c.setAttribute("aria-pressed", j === i ? "true" : "false");
+        });
+        var s = SYMPTOMS[i];
+        mapEl.classList.toggle("has-pick", !!s);
+        parts.forEach(function (p) { p.classList.toggle("lit", !!s && s.to.indexOf(p.dataset.id) > -1); });
+        if (!s) {
+          banner.textContent = DEFAULT_BANNER;
+          side.innerHTML = DEFAULT_SIDE;
+        } else {
+          banner.textContent = "「" + s.t + "」往下連到的段落都亮起來了。再點一次就收起來。";
+          side.innerHTML = '<div class="kicker">Symptom</div><h3>' + esc(s.t) + '</h3>' +
+            '<span class="pill tag">' + esc(s.tag) + '</span><p>' + esc(s.d) + '</p>' +
+            '<div class="todo"><span class="pill">今天就做這一件事</span><p>' + esc(s.todo) + '</p></div>' +
+            '<div class="side-actions">' + s.to.map(function (id) {
+              return '<a class="btn" href="#seg-' + id + '">看' + NAMES[id] + ' →</a>';
+            }).join("") + '</div>';
+        }
+        draw();
+      }
+
+      function draw() {
+        wires.innerHTML = "";
+        var s = SYMPTOMS[current];
+        if (!s) return;
+        var box = mapEl.getBoundingClientRect();
+        var a = chips[current].getBoundingClientRect();
+        var x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top;
+        parts.forEach(function (p) {
+          if (s.to.indexOf(p.dataset.id) < 0) return;
+          var r = p.getBoundingClientRect();
+          var x2 = r.left + r.width / 2 - box.left, y2 = r.top - box.top;
+          var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          var dy = Math.max(40, (y2 - y1) * 0.5);
+          path.setAttribute("d", "M" + x1 + "," + y1 + " C" + x1 + "," + (y1 + dy) + " " + x2 + "," + (y2 - dy) + " " + x2 + "," + y2);
+          wires.appendChild(path);
+        });
+      }
+      window.addEventListener("resize", draw);
+
+      // 點段落連結時，讓對應的段落閃一下
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest('a[href^="#seg-"]');
+        if (!a) return;
+        var row = document.getElementById(a.getAttribute("href").slice(1));
+        if (!row) return;
+        row.classList.remove("flash");
+        void row.offsetWidth;
+        row.classList.add("flash");
+      });
+
+      var sticky = document.getElementById("sticky-cta");
+      window.addEventListener("scroll", function () { sticky.classList.toggle("show", window.scrollY > 500); }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
